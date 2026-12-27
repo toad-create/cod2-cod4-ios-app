@@ -1,0 +1,23 @@
+name: CoDRcon
+options:
+  bundleIdPrefix: com.codrcon
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  CoDRcon:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    scheme: {}
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: CoD RCON
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: RCON parancsok küldése a helyi hálózaton futó szerverre.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.codrcon.app
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
