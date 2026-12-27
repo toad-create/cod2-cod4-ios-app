@@ -11,23 +11,34 @@ struct ContentView: View {
     @StateObject private var model = RconModel()
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 10) {
-                header
-                serverForm
-                quickButtons
-                mapSection
-                playerSection
-                consoleSection
+        GeometryReader { screen in
+            ScrollView {
+                VStack(spacing: 8) {
+                    header
+                    serverForm
+                    quickButtons
+                    mapSection
+                    playerSection
+                    consoleSection
+                    Text("by VTMK Geb").font(.caption2).foregroundColor(.gray)
+                }
+                .padding(10)
+                .frame(width: screen.size.width)
             }
-            .padding(14)
         }
+        .font(.footnote)
+        .controlSize(.small)
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .background(Color(hex: 0x12151C).ignoresSafeArea())
     }
 
     private var header: some View {
         HStack {
-            Text("CoD2 / CoD4 RCON Admin").font(.title3.bold()).foregroundColor(title)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("CoD2 / CoD4 RCON Admin").font(.headline).foregroundColor(title)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text("by VTMK Geb").font(.caption2.bold()).foregroundColor(Color(hex: 0x7DFF9B))
+            }
             Spacer()
             ForEach(["hu", "en"], id: \.self) { code in
                 Button(code.uppercased()) { model.lang = code }
@@ -45,7 +56,10 @@ struct ContentView: View {
                         Text("[\(p.game)] \(p.name) (\(p.ip):\(p.port))").tag(i)
                     }
                 }
+                .pickerStyle(.menu)
+                .lineLimit(1)
                 .frame(maxWidth: .infinity)
+                .clipped()
                 Button(model.t("Törlés", "Delete")) { model.deleteSelected() }
                     .buttonStyle(Filled(color: red, wide: false))
             }
@@ -173,7 +187,7 @@ struct ContentView: View {
                 .foregroundColor(Color(hex: 0x7DFF9B))
                 .textSelection(.enabled)
                 .padding(12)
-                .frame(maxWidth: .infinity, minHeight: 180, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: 140, alignment: .topLeading)
                 .background(Color(hex: 0x0D1016))
         }
     }
@@ -194,8 +208,10 @@ private struct Filled: ButtonStyle {
         configuration.label
             .font(.footnote.bold())
             .foregroundColor(.white)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
             .frame(maxWidth: wide ? .infinity : nil)
             .background(color.opacity(configuration.isPressed ? 0.6 : 1))
             .cornerRadius(6)
