@@ -21,6 +21,7 @@ struct ContentView: View {
                     playerSection
                     consoleSection
                     Text("by VTMK Geb").font(.caption2).foregroundColor(.gray)
+                    Link("https://cod2.vtmk.hu", destination: URL(string: "https://cod2.vtmk.hu")!).font(.caption2).foregroundColor(title)
                 }
                 .padding(10)
                 .frame(width: screen.size.width)
@@ -38,6 +39,7 @@ struct ContentView: View {
                 Text("CoD2 / CoD4 RCON Admin").font(.headline).foregroundColor(title)
                     .lineLimit(1).minimumScaleFactor(0.7)
                 Text("by VTMK Geb").font(.caption2.bold()).foregroundColor(Color(hex: 0x7DFF9B))
+                Link("https://cod2.vtmk.hu", destination: URL(string: "https://cod2.vtmk.hu")!).font(.caption2).foregroundColor(title)
             }
             Spacer()
             ForEach(["hu", "en"], id: \.self) { code in
