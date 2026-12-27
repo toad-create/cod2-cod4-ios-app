@@ -1,0 +1,22 @@
+workflows:
+  ios:
+    name: iOS IPA
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build IPA
+        script: |
+          set -e
+          which xcodegen || brew install xcodegen
+          cd ios
+          xcodegen generate
+          xcodebuild -project CoDRcon.xcodeproj -scheme CoDRcon \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/CoDRcon.app Payload/
+          zip -r CoDRcon-unsigned.ipa Payload
+    artifacts:
+      - ios/CoDRcon-unsigned.ipa
+      
