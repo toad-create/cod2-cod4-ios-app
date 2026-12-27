@@ -22,7 +22,6 @@ struct ContentView: View {
             }
             .padding(14)
         }
-        .scrollDismissesKeyboard(.interactively)
         .background(Color(hex: 0x12151C).ignoresSafeArea())
     }
 
@@ -61,7 +60,7 @@ struct ContentView: View {
                 TextField(model.t("IP cím", "IP address"), text: $model.ip)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                    .disableAutocorrection(true)
                 TextField("Port", text: $model.port)
                     .keyboardType(.numberPad)
                     .frame(width: 90)
@@ -163,7 +162,7 @@ struct ContentView: View {
                 TextField(model.t("Egyéni parancs...", "Custom command..."), text: $model.command)
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                    .disableAutocorrection(true)
                     .onSubmit(sendCustom)
                 Button(model.t("Küldés", "Send"), action: sendCustom)
                     .buttonStyle(Filled(color: blue, wide: false))
